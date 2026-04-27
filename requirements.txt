@@ -22,3 +22,17 @@ matplotlib>=3.8.0,<4.0.0          # Health score gauge and platform bar charts
 # openai>=1.75.0,<2.0.0           # OpenAI gpt-image-1
 # stability-sdk>=0.8.4,<1.0.0     # Stability AI SD 3.5
 # replicate>=1.0.4,<2.0.0         # Replicate / FLUX.1 Pro
+
+# Meta Ads API connector (for /ads-meta with live data)
+facebook_business>=20.0.0,<22.0.0 # Meta Marketing API SDK
+python-dotenv>=1.0.0,<2.0.0       # .env file loading
+
+# Reporting
+pandas>=2.2.0,<3.0.0
+openpyxl>=3.1.0,<4.0.0
+fpdf2>=2.7.0,<3.0.0
+
+# Google Drive API
+google-api-python-client>=2.0.0,<3.0.0
+google-auth-httplib2>=0.1.0,<1.0.0
+google-auth-oauthlib>=0.7.0,<1.0.0

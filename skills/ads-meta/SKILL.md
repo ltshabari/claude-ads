@@ -16,13 +16,30 @@ distinct concepts, angles, and formats over volume of similar variants.
 
 ## Process
 
-1. Collect Meta Ads data (Ads Manager export, Events Manager screenshot, EMQ scores)
+1. Collect Meta Ads data using one of:
+   - **Live API fetch** (preferred): Run `python scripts/fetch_meta.py --output meta_audit_data.json`
+     Requires `META_ACCESS_TOKEN` and `META_AD_ACCOUNT_ID` in `.env` or environment.
+     Install deps: `pip install -r requirements.txt`
+   - **Ads Manager export**: CSV/Excel from Ads Manager
+   - **Screenshots**: Events Manager, Ads Manager, Audiences page
+   - **Manual input**: Walk through checks verbally
 2. Read `ads/references/meta-audit.md` for full 50-check audit
 3. Read `ads/references/benchmarks.md` for Meta-specific benchmarks
 4. Read `ads/references/scoring-system.md` for weighted scoring
 5. Evaluate all applicable checks as PASS, WARNING, or FAIL
 6. Calculate Meta Ads Health Score (0-100)
 7. Generate findings report with action plan
+
+## Live API Data Fields
+
+When using `scripts/fetch_meta.py`, the output JSON contains:
+- `account` — Account name, ID, status, currency, timezone
+- `summary` — Totals (spend, impressions, clicks, conversions, CTR, CPA), active counts, learning phase %, creative format diversity, high-frequency ad count
+- `pixels` — Pixel ID, name, last_fired_time, event stats (for M01-M10)
+- `campaigns` — Per campaign: objective, budget_type (CBO/ABO), daily_budget, bid_strategy, special_ad_categories, spend, conversions, ROAS, frequency (for M11-M18)
+- `ad_sets` — Per ad set: targeting details, optimization_goal, attribution_spec, learning_phase_status, budget, frequency, issues_info (for M13-M16, M19-M24, M33-M40)
+- `ads` — Per ad: creative_format, headline, primary_text, call_to_action, image/video URLs, CTR, frequency, video retention metrics (for M25-M32, M-CR1 through M-CR4)
+- `custom_audiences` — Type, size, freshness, lookalike_spec (for M19-M24)
 
 ## What to Analyze
 
